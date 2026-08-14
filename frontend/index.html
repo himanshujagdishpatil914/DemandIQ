@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DemandIQ — Stockout-Aware Demand Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">DQ</div>
+    <div class="brand-text">
+      <div class="brand-name">DemandIQ</div>
+      <div class="brand-sub">Stockout-Aware Demand Intelligence Platform</div>
+    </div>
+  </div>
+  <div class="topbar-meta">
+    <div class="meta-item">
+      <span class="meta-label">Model</span>
+      <span class="meta-value" id="model-version">—</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Data through</span>
+      <span class="meta-value" id="data-through">—</span>
+    </div>
+    <div class="live-pill"><span class="dot"></span>API connected</div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="kpi-row" id="kpi-row">
+    <div class="kpi-card kpi-hero">
+      <div class="kpi-label">Stockout-Day Demand Error Reduction</div>
+      <div class="kpi-value" id="kpi-error-reduction">—</div>
+      <div class="kpi-foot">DemandIQ vs. naive sales-only model, measured against simulated ground-truth demand</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Overall Stockout-Day Rate</div>
+      <div class="kpi-value" id="kpi-stockout-rate">—</div>
+      <div class="kpi-foot">Share of store-SKU-days with zero or capped availability</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Forecast Accuracy (MAPE)</div>
+      <div class="kpi-value" id="kpi-mape">—</div>
+      <div class="kpi-foot">DemandIQ corrected model vs. true demand, held-out test window</div>
+    </div>
+    <div class="kpi-card kpi-alert">
+      <div class="kpi-label">High-Severity Reorder Alerts</div>
+      <div class="kpi-value" id="kpi-alerts">—</div>
+      <div class="kpi-foot">Store-SKU pairs projected to stock out within 7 days</div>
+    </div>
+  </section>
+
+  <section class="panel panel-main">
+    <div class="panel-header">
+      <div>
+        <h2>Demand Forecast — Naive vs. DemandIQ Corrected</h2>
+        <p class="panel-sub">90-day history + 30-day forward forecast. The gap between lines <em>is</em> the hidden demand a naive model misses on stockout days.</p>
+      </div>
+      <div class="filters">
+        <label>Store
+          <select id="store-select"></select>
+        </label>
+        <label>SKU
+          <select id="sku-select"></select>
+        </label>
+      </div>
+    </div>
+    <canvas id="forecast-chart" height="90"></canvas>
+    <div class="legend-note">
+      <span class="legend-swatch swatch-observed"></span> Observed sales (historical, includes stockout censoring)
+      <span class="legend-swatch swatch-naive"></span> Naive model forecast
+      <span class="legend-swatch swatch-corrected"></span> DemandIQ corrected forecast
+    </div>
+  </section>
+
+  <div class="split-row">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Model Error on Stockout Days</h2>
+          <p class="panel-sub">Mean absolute error vs. true demand — lower is better</p>
+        </div>
+      </div>
+      <canvas id="error-chart" height="180"></canvas>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Alert Severity Mix</h2>
+          <p class="panel-sub">Across all 59 active store-SKU pairs</p>
+        </div>
+      </div>
+      <canvas id="severity-chart" height="180"></canvas>
+    </section>
+  </div>
+
+  <section class="panel panel-table">
+    <div class="panel-header">
+      <div>
+        <h2>Inventory Reorder Alerts</h2>
+        <p class="panel-sub">Auto-generated from the 30-day corrected demand forecast</p>
+      </div>
+      <div class="filters">
+        <label>Severity
+          <select id="severity-filter">
+            <option value="">All</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="alerts-table">
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Store</th>
+            <th>SKU</th>
+            <th>Product</th>
+            <th>On Hand</th>
+            <th>Projected Stockout</th>
+            <th>Recommended Reorder Qty</th>
+          </tr>
+        </thead>
+        <tbody id="alerts-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-stack">
+      <span class="footer-title">Tech stack</span>
+      <span class="chip">Python</span><span class="chip">Scikit-learn (Gradient Boosting)</span>
+      <span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">Chart.js</span>
+    </div>
+    <div class="footer-note">DemandIQ · Built for the upGradX Learner Project Showcase 2026 · Retail / Quick-Commerce Analytics</div>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

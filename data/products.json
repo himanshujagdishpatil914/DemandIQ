@@ -1,0 +1,86 @@
+[
+  {
+    "sku_id": "SKU001",
+    "name": "Basmati Rice 5kg",
+    "category": "Staples",
+    "base_demand": 28,
+    "price": 420
+  },
+  {
+    "sku_id": "SKU002",
+    "name": "Sunflower Oil 1L",
+    "category": "Staples",
+    "base_demand": 35,
+    "price": 165
+  },
+  {
+    "sku_id": "SKU003",
+    "name": "Toor Dal 1kg",
+    "category": "Staples",
+    "base_demand": 22,
+    "price": 140
+  },
+  {
+    "sku_id": "SKU004",
+    "name": "Amul Milk 1L",
+    "category": "Dairy",
+    "base_demand": 60,
+    "price": 66
+  },
+  {
+    "sku_id": "SKU005",
+    "name": "Paneer 200g",
+    "category": "Dairy",
+    "base_demand": 18,
+    "price": 90
+  },
+  {
+    "sku_id": "SKU006",
+    "name": "Colgate Toothpaste 150g",
+    "category": "Personal Care",
+    "base_demand": 15,
+    "price": 95
+  },
+  {
+    "sku_id": "SKU007",
+    "name": "Lux Soap Bar",
+    "category": "Personal Care",
+    "base_demand": 20,
+    "price": 45
+  },
+  {
+    "sku_id": "SKU008",
+    "name": "Maggi Noodles 4-pack",
+    "category": "Snacks",
+    "base_demand": 25,
+    "price": 60
+  },
+  {
+    "sku_id": "SKU009",
+    "name": "Britannia Biscuits",
+    "category": "Snacks",
+    "base_demand": 30,
+    "price": 30
+  },
+  {
+    "sku_id": "SKU010",
+    "name": "Surf Excel 1kg",
+    "category": "Home Care",
+    "base_demand": 14,
+    "price": 180
+  },
+  {
+    "sku_id": "SKU011",
+    "name": "Tata Tea Gold 250g",
+    "category": "Beverages",
+    "base_demand": 19,
+    "price": 140
+  },
+  {
+    "sku_id": "SKU012",
+    "name": "Nescafe Coffee 50g",
+    "category": "Beverages",
+    "base_demand": 12,
+    "price": 165
+  }
+]

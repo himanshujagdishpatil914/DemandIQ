@@ -1,0 +1,96 @@
+<svg width="1200" height="620" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { fill: #111A2C; stroke: #223251; stroke-width: 1.5; rx: 12; }
+      .box-accent { fill: #0F5F52; stroke: #19D6B5; stroke-width: 1.5; rx: 12; }
+      .box-alert { fill: #2A1418; stroke: #FF5C5C; stroke-width: 1.5; rx: 12; }
+      .title { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #EAF0F7; }
+      .sub { font-family: Arial, sans-serif; font-size: 11.5px; fill: #8CA0BE; }
+      .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #55698C; }
+      .arrow { stroke: #19D6B5; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-dim { stroke: #55698C; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead-dim); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#19D6B5"/>
+    </marker>
+    <marker id="arrowhead-dim" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#55698C"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#0A0F1C"/>
+
+  <text x="30" y="35" class="title" font-size="20">DemandIQ — System Architecture</text>
+  <text x="30" y="55" class="sub">Data Layer → Correction &amp; Forecasting Engine → API → Dashboard</text>
+
+  <!-- Data source -->
+  <rect x="30" y="100" width="190" height="90" class="box"/>
+  <text x="50" y="130" class="title">Data Source</text>
+  <text x="50" y="150" class="sub">Store POS / inventory</text>
+  <text x="50" y="166" class="sub">feed (CSV / API)</text>
+  <text x="50" y="182" class="label">generate_data.py</text>
+
+  <!-- ETL -->
+  <rect x="270" y="100" width="190" height="90" class="box"/>
+  <text x="290" y="130" class="title">ETL Layer</text>
+  <text x="290" y="150" class="sub">Load, validate, index</text>
+  <text x="290" y="166" class="sub">daily sales &amp; stock</text>
+  <text x="290" y="182" class="label">database.py → SQLite</text>
+
+  <!-- SQLite -->
+  <rect x="510" y="100" width="190" height="90" class="box"/>
+  <text x="530" y="130" class="title">SQLite Database</text>
+  <text x="530" y="150" class="sub">stores · products ·</text>
+  <text x="530" y="166" class="sub">sales_daily · forecasts</text>
+  <text x="530" y="182" class="label">demandiq.db</text>
+
+  <!-- Correction engine -->
+  <rect x="270" y="250" width="430" height="130" class="box-accent"/>
+  <text x="290" y="280" class="title" fill="#19D6B5">Stockout-Aware Correction &amp; Forecasting Engine</text>
+  <text x="290" y="302" class="sub">1. Flag censored (stockout) days</text>
+  <text x="290" y="320" class="sub">2. Estimate true demand from local seasonal baseline + promo uplift</text>
+  <text x="290" y="338" class="sub">3. Train Gradient Boosting models — naive vs. corrected signal</text>
+  <text x="290" y="356" class="sub">4. Roll forward 30-day forecast per store × SKU</text>
+  <text x="580" y="370" class="label">model.py</text>
+
+  <!-- Inventory alerts -->
+  <rect x="750" y="250" width="200" height="130" class="box-alert"/>
+  <text x="770" y="280" class="title" fill="#FF5C5C">Inventory Alerts</text>
+  <text x="770" y="302" class="sub">Projected stockout date</text>
+  <text x="770" y="318" class="sub">Severity scoring</text>
+  <text x="770" y="334" class="sub">Recommended reorder qty</text>
+  <text x="770" y="360" class="label">inventory_alerts</text>
+
+  <!-- API -->
+  <rect x="270" y="440" width="190" height="90" class="box"/>
+  <text x="290" y="470" class="title">FastAPI Service</text>
+  <text x="290" y="490" class="sub">REST endpoints</text>
+  <text x="290" y="506" class="sub">/kpis /forecast /alerts</text>
+  <text x="290" y="522" class="label">api.py :8000</text>
+
+  <!-- Dashboard -->
+  <rect x="510" y="440" width="230" height="90" class="box"/>
+  <text x="530" y="470" class="title">Web Dashboard</text>
+  <text x="530" y="490" class="sub">KPIs · forecast charts ·</text>
+  <text x="530" y="506" class="sub">alert table (Chart.js)</text>
+  <text x="530" y="522" class="label">index.html / app.js :8080</text>
+
+  <!-- Ops user -->
+  <rect x="790" y="440" width="170" height="90" class="box"/>
+  <text x="810" y="470" class="title">Store Ops Team</text>
+  <text x="810" y="490" class="sub">Reviews alerts,</text>
+  <text x="810" y="506" class="sub">actions reorders</text>
+
+  <!-- arrows -->
+  <path class="arrow-dim" d="M220,145 H270"/>
+  <path class="arrow-dim" d="M460,145 H510"/>
+  <path class="arrow" d="M605,190 V250"/>
+  <path class="arrow" d="M700,315 H750"/>
+  <path class="arrow" d="M485,380 V440"/>
+  <path class="arrow-dim" d="M850,380 V440"/>
+  <path class="arrow" d="M460,485 H510"/>
+  <path class="arrow" d="M740,485 H790"/>
+
+  <text x="30" y="580" class="label">Deployment note: services run independently (API :8000, dashboard :8080) — matches the private-microservice-behind-gateway</text>
+  <text x="30" y="596" class="label">pattern used across the author's other production systems (JARVIS AI OS), scaled down for this project's showcase timeline.</text>
+</svg>

@@ -1,0 +1,27 @@
+[
+  {
+    "store_id": "S01",
+    "city": "Pune",
+    "tier": "Tier-1"
+  },
+  {
+    "store_id": "S02",
+    "city": "Nashik",
+    "tier": "Tier-2"
+  },
+  {
+    "store_id": "S03",
+    "city": "Nagpur",
+    "tier": "Tier-2"
+  },
+  {
+    "store_id": "S04",
+    "city": "Mumbai",
+    "tier": "Tier-1"
+  },
+  {
+    "store_id": "S05",
+    "city": "Aurangabad",
+    "tier": "Tier-3"
+  }
+]

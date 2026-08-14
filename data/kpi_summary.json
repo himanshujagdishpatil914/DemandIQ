@@ -1,0 +1,39 @@
+{
+  "generated_on": "2026-08-12",
+  "model_version": "demandiq-v1.0",
+  "dataset": {
+    "rows": 43860,
+    "stores": 5,
+    "skus": 12,
+    "date_range": [
+      "2024-01-01",
+      "2025-12-31"
+    ],
+    "overall_stockout_day_rate_pct": 19.73
+  },
+  "model_evaluation": {
+    "naive": {
+      "mae_vs_true_demand": 9.606,
+      "mae_vs_true_demand_on_stockout_days": 18.876,
+      "mape_vs_true_demand": 27.83,
+      "n_test_rows": 6420,
+      "n_stockout_days_in_test": 1304
+    },
+    "corrected": {
+      "mae_vs_true_demand": 6.127,
+      "mae_vs_true_demand_on_stockout_days": 8.467,
+      "mape_vs_true_demand": 22.73,
+      "n_test_rows": 6420,
+      "n_stockout_days_in_test": 1304
+    }
+  },
+  "headline_kpi": {
+    "stockout_day_demand_error_reduction_pct": 55.1,
+    "naive_mae_on_stockout_days": 18.876,
+    "corrected_mae_on_stockout_days": 8.467
+  },
+  "alerts": {
+    "total": 59,
+    "high_severity": 49
+  }
+}
